@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ear Copy Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">EAR COPY TRAINER</p>
+        <h1>耳コピトレーナー</h1>
+      </div>
+      <button id="audioUnlockBtn" class="ghost-btn">音声を有効化</button>
+    </header>
+    <main class="layout">
+      <aside class="side-panel card">
+        <div class="mode-block">
+          <p class="label">カテゴリ</p>
+          <div class="segmented vertical">
+            <button class="seg-btn active" data-category="pitch">Pitch</button>
+                      </div>
+        </div>
+        <div id="pitchModes" class="mode-block">
+          <p class="label">出題モード</p>
+          <div class="segmented vertical">
+            <button class="seg-btn active" data-mode="high">どっちが高い？</button>
+            <button class="seg-btn" data-mode="same">同じ？ちがう？</button>
+            <button class="seg-btn" data-mode="interval">何半音差？</button>
+          </div>
+        </div>
+<div class="stats-grid">
+          <div class="stat card mini"><span>Score</span><strong id="score">0</strong></div>
+          <div class="stat card mini"><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+          <div class="stat card mini"><span>Streak</span><strong id="streak">0</strong></div>
+          <div class="stat card mini"><span>Best</span><strong id="bestStreak">0</strong></div>
+        </div>
+        <div class="card mini result-mini">
+          <span>最後の判定</span>
+          <strong id="inlineResult">--</strong>
+        </div>
+        <button id="showResultsBtn" class="primary-btn full">リザルトを見る</button>
+      </aside>
+      <section class="main-panel card">
+        <div class="question-header">
+          <div>
+            <p class="label">QUESTION</p>
+            <h2 id="questionTitle">A / B どっちが高い？</h2>
+            <p id="questionHint" class="hint">AとBを聴いて、より高い方を答える</p>
+          </div>
+          <button id="nextBtn" class="secondary-btn">次の問題</button>
+        </div>
+        <section id="pitchSection">
+          <div class="listen-row">
+            <button id="playA" class="listen-btn">▶ A</button>
+            <button id="playB" class="listen-btn">▶ B</button>
+            <button id="playPair" class="listen-btn alt">▶ A→B</button>
+          </div>
+          <div id="answerArea" class="answers"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div id="resultsModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card card">
+      <button id="closeResultsBtn" class="close-btn">×</button>
+      <p class="eyebrow">SESSION RESULT</p>
+      <h2>今回のリザルト</h2>
+      <div class="result-ring-wrap">
+        <div class="result-ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
+            <circle cx="60" cy="60" r="48" class="ring-meter" id="ringMeter"></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="rankLabel">C</span>
+            <small id="finalScoreLabel">0</small>
+          </div>
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="card mini"><span>Accuracy</span><strong id="resultAccuracy">0%</strong></div>
+        <div class="card mini"><span>Avg Time</span><strong id="resultAvgTime">0.0s</strong></div>
+        <div class="card mini"><span>Best Streak</span><strong id="resultBestStreak">0</strong></div>
+        <div class="card mini"><span>Answered</span><strong id="resultAnswered">0</strong></div>
+      </div>
+      <div class="analysis card mini">
+        <span>分析</span>
+        <p id="analysisText">まだデータが少ないよ。</p>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
